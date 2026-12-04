@@ -1,0 +1,703 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public/app profile and subscription state of a YAKO user (student or sponsor).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["student", "sponsor"] },
+        "level": { "type": "string", "enum": ["", "Primaire", "Secondaire", "Supérieur"] },
+        "className": { "type": "string", "maxLength": 80 },
+        "hasSeenOnboardingGuide": { "type": "boolean" },
+        "subscriptionStatus": { "type": "string", "enum": ["none", "active", "expired"] },
+        "activeOfferId": { "type": "string", "maxLength": 128 },
+        "activeOfferTitle": { "type": "string", "maxLength": 100 },
+        "subscriptionStart": { "type": "string", "maxLength": 64 },
+        "subscriptionEnd": { "type": "string", "maxLength": 64 },
+        "dailyMinutesLimit": { "type": "number" },
+        "photoLimitPerDay": { "type": "number" },
+        "voiceEnabled": { "type": "boolean" },
+        "webSearchLimitPerDay": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "role",
+        "level",
+        "className",
+        "hasSeenOnboardingGuide",
+        "subscriptionStatus",
+        "activeOfferId",
+        "activeOfferTitle",
+        "subscriptionStart",
+        "subscriptionEnd",
+        "dailyMinutesLimit",
+        "photoLimitPerDay",
+        "voiceEnabled",
+        "webSearchLimitPerDay",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Isolated PII record for a user (email, phone).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "phone", "updatedAt"]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Subscription plan for YAKO students editable by Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 100 },
+        "priceFcfa": { "type": "number" },
+        "durationDays": { "type": "number" },
+        "dailyMinutes": { "type": "number" },
+        "photoLimit": { "type": "number" },
+        "voiceEnabled": { "type": "boolean" },
+        "webSearchPerDay": { "type": "number" },
+        "featuresSummary": { "type": "string", "maxLength": 240 },
+        "allowedNetworkIds": { "type": "array" },
+        "negotiable": { "type": "boolean" },
+        "negotiationNote": { "type": "string", "maxLength": 240 },
+        "whatsappContact": { "type": "string", "maxLength": 40 },
+        "isActive": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "priceFcfa",
+        "durationDays",
+        "dailyMinutes",
+        "photoLimit",
+        "voiceEnabled",
+        "webSearchPerDay",
+        "featuresSummary",
+        "isActive",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaymentNetwork": {
+      "title": "PaymentNetwork",
+      "description": "Mobile money payment network configured by Admin (Wave, Orange Money, MTN, Moov).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "phoneNumber": { "type": "string", "maxLength": 40 },
+        "accountHolder": { "type": "string", "maxLength": 120 },
+        "instructions": { "type": "string", "maxLength": 300 },
+        "isActive": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "phoneNumber", "accountHolder", "instructions", "isActive", "sortOrder", "updatedAt"]
+    },
+    "PaymentRequest": {
+      "title": "PaymentRequest",
+      "description": "Screenshot-based mobile money payment proof submitted by student or sponsor.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "maxLength": 120 },
+        "userRole": { "type": "string", "enum": ["student", "sponsor"] },
+        "offerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "offerTitle": { "type": "string", "maxLength": 100 },
+        "amountFcfa": { "type": "number" },
+        "networkId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "networkName": { "type": "string", "maxLength": 80 },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "senderPhone": { "type": "string", "maxLength": 40 },
+        "senderCoordinates": { "type": "string", "maxLength": 300 },
+        "reference": { "type": "string", "maxLength": 80 },
+        "referenceKey": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "screenshotBase64": { "type": "string", "maxLength": 220000 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "rejectionReason": { "type": "string", "maxLength": 400 },
+        "decidedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "userName",
+        "userRole",
+        "offerId",
+        "offerTitle",
+        "amountFcfa",
+        "networkId",
+        "networkName",
+        "senderName",
+        "senderPhone",
+        "reference",
+        "referenceKey",
+        "screenshotBase64",
+        "status",
+        "rejectionReason",
+        "decidedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaymentReference": {
+      "title": "PaymentReference",
+      "description": "Uniqueness lock record ensuring each payment reference is used only once.",
+      "type": "object",
+      "properties": {
+        "refKey": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reference": { "type": "string", "maxLength": 80 },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requestId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["refKey", "reference", "userId", "requestId", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Public announcement created by Admin targeted to all, level, or class.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "body": { "type": "string", "maxLength": 4000 },
+        "targetType": { "type": "string", "enum": ["all", "level", "class"] },
+        "targetValue": { "type": "string", "maxLength": 80 },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "body", "targetType", "targetValue", "authorId", "createdAt", "updatedAt"]
+    },
+    "PrivateThread": {
+      "title": "PrivateThread",
+      "description": "Metadata for a private 1-on-1 thread between a user and Admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "maxLength": 120 },
+        "lastMessage": { "type": "string", "maxLength": 500 },
+        "unreadForAdmin": { "type": "boolean" },
+        "unreadForUser": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "lastMessage", "unreadForAdmin", "unreadForUser", "updatedAt"]
+    },
+    "PrivateMessage": {
+      "title": "PrivateMessage",
+      "description": "Single message in a private thread between user and Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "threadUserId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderRole": { "type": "string", "enum": ["admin", "user"] },
+        "text": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "threadUserId", "senderId", "senderRole", "text", "createdAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Completed AI quiz attempt by a student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "maxLength": 100 },
+        "level": { "type": "string", "maxLength": 40 },
+        "className": { "type": "string", "maxLength": 80 },
+        "score": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "subject", "level", "className", "score", "totalQuestions", "summary", "createdAt"]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Saved study note, summary, or deep research report for semantic search.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "enum": ["doc", "research", "chat", "translation"] },
+        "content": { "type": "string", "maxLength": 12000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "category", "content", "createdAt"]
+    },
+    "UserPaymentMeta": {
+      "title": "UserPaymentMeta",
+      "description": "Tracks pending payment request count per user (max 3).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "pendingCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "pendingCount", "updatedAt"]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Global Admin configuration for Free Trial, Economy Mode, and Admin Presence.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "freeTrialEnabled": { "type": "boolean" },
+        "freeTrialMaxUsers": { "type": "number" },
+        "freeTrialDurationMinutes": { "type": "number" },
+        "economyMode": { "type": "boolean" },
+        "adminPresent": { "type": "boolean" },
+        "adminContactPhone": { "type": "string", "maxLength": 40 },
+        "adminWhatsapp": { "type": "string", "maxLength": 40 },
+        "adminContactNote": { "type": "string", "maxLength": 240 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "freeTrialEnabled", "freeTrialMaxUsers", "freeTrialDurationMinutes", "economyMode", "adminPresent", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Saved YAKO chat conversation thread belonging to a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "persona": { "type": "string", "enum": ["prof", "frere"] },
+        "lastMessagePreview": { "type": "string", "maxLength": 300 },
+        "messageCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "persona", "lastMessagePreview", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ConversationMessage": {
+      "title": "ConversationMessage",
+      "description": "Single message inside a user's YAKO chat conversation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string", "maxLength": 8000 },
+        "persona": { "type": "string", "enum": ["prof", "frere"] },
+        "attachmentNames": { "type": "array" },
+        "sources": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "conversationId", "userId", "role", "text", "persona", "attachmentNames", "sources", "createdAt"]
+    },
+    "SharedQuiz": {
+      "title": "SharedQuiz",
+      "description": "Reusable 5-question quiz cached by class, subject, lesson, and tone.",
+      "type": "object",
+      "properties": {
+        "quizKey": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "maxLength": 80 },
+        "subject": { "type": "string", "maxLength": 100 },
+        "topic": { "type": "string", "maxLength": 140 },
+        "persona": { "type": "string", "enum": ["prof", "frere"] },
+        "title": { "type": "string", "maxLength": 160 },
+        "questions": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reuseCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["quizKey", "className", "subject", "topic", "persona", "title", "questions", "createdBy", "reuseCount", "createdAt", "updatedAt"]
+    },
+    "DeviceSession": {
+      "title": "DeviceSession",
+      "description": "Tracks single active device per user account.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "activeDeviceId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "activeDeviceId", "updatedAt"]
+    },
+    "SponsorOffer": {
+      "title": "SponsorOffer",
+      "description": "Sponsor and Partner packages configurable by Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "number": { "type": "number" },
+        "title": { "type": "string", "maxLength": 120 },
+        "priceFcfa": { "type": "number" },
+        "priceLabel": { "type": "string", "maxLength": 80 },
+        "durationDays": { "type": "number" },
+        "maxCampaignsPerSub": { "type": "number" },
+        "limitsSummary": { "type": "string", "maxLength": 240 },
+        "advantages": { "type": "string", "maxLength": 400 },
+        "blocks": { "type": "array" },
+        "allowedNetworkIds": { "type": "array" },
+        "negotiable": { "type": "boolean" },
+        "negotiationNote": { "type": "string", "maxLength": 240 },
+        "whatsappContact": { "type": "string", "maxLength": 40 },
+        "isPartnerContactOnly": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "number", "title", "priceFcfa", "priceLabel", "durationDays", "advantages", "blocks", "isPartnerContactOnly", "isActive", "sortOrder", "updatedAt"]
+    },
+    "SponsorSubscription": {
+      "title": "SponsorSubscription",
+      "description": "Active sponsor or manually created partner entitlement.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "offerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "offerTitle": { "type": "string", "maxLength": 120 },
+        "isPartner": { "type": "boolean" },
+        "isFreeExchange": { "type": "boolean" },
+        "priceFcfa": { "type": "number" },
+        "blocks": { "type": "array" },
+        "maxCampaignsPerSub": { "type": "number" },
+        "limitsSummary": { "type": "string", "maxLength": 240 },
+        "whatsappContact": { "type": "string", "maxLength": 40 },
+        "startIso": { "type": "string", "maxLength": 64 },
+        "endIso": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["active", "expired"] },
+        "hasPublishedOnce": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "offerId", "offerTitle", "isPartner", "isFreeExchange", "priceFcfa", "blocks", "startIso", "endIso", "status", "hasPublishedOnce", "updatedAt"]
+    },
+    "SponsorCampaign": {
+      "title": "SponsorCampaign",
+      "description": "Sponsor ad, banner, Mot du grand frere, or brand quiz.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sponsorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sponsorName": { "type": "string", "maxLength": 120 },
+        "offerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "offerTitle": { "type": "string", "maxLength": 120 },
+        "campaignType": { "type": "string", "enum": ["ad", "banner", "mot", "quiz"] },
+        "title": { "type": "string", "maxLength": 160 },
+        "shortText": { "type": "string", "maxLength": 1000 },
+        "imageBase64": { "type": "string", "maxLength": 350000 },
+        "videoBase64": { "type": "string", "maxLength": 550000 },
+        "videoUrl": { "type": "string", "maxLength": 300 },
+        "ctaUrl": { "type": "string", "maxLength": 300 },
+        "whatsappNumber": { "type": "string", "maxLength": 40 },
+        "responsibleName": { "type": "string", "maxLength": 120 },
+        "targetType": { "type": "string", "enum": ["all", "students", "sponsors", "level", "class", "group"] },
+        "targetValue": { "type": "string", "maxLength": 128 },
+        "quizTitle": { "type": "string", "maxLength": 160 },
+        "quizQuestions": { "type": "array" },
+        "status": { "type": "string", "enum": ["pending_admin", "published", "removed"] },
+        "removalReason": { "type": "string", "maxLength": 400 },
+        "viewsCount": { "type": "number" },
+        "clicksCount": { "type": "number" },
+        "expiresAtIso": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sponsorId", "sponsorName", "offerId", "offerTitle", "campaignType", "title", "shortText", "imageBase64", "videoUrl", "ctaUrl", "targetType", "targetValue", "quizTitle", "quizQuestions", "status", "removalReason", "viewsCount", "clicksCount", "expiresAtIso", "createdAt", "updatedAt"]
+    },
+    "AdminCatalogItem": {
+      "title": "AdminCatalogItem",
+      "description": "Admin catalogue item (products, videos, links, partners, promos) with targeting and private WhatsApp.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "enum": ["produit", "publicite", "partenaire", "video", "promo"] },
+        "description": { "type": "string", "maxLength": 1200 },
+        "priceLabel": { "type": "string", "maxLength": 80 },
+        "imageBase64": { "type": "string", "maxLength": 350000 },
+        "videoBase64": { "type": "string", "maxLength": 550000 },
+        "videoUrl": { "type": "string", "maxLength": 300 },
+        "externalUrl": { "type": "string", "maxLength": 300 },
+        "whatsappNumber": { "type": "string", "maxLength": 40 },
+        "responsibleName": { "type": "string", "maxLength": 120 },
+        "targetType": { "type": "string", "enum": ["all", "students", "sponsors", "level", "class", "group"] },
+        "targetValue": { "type": "string", "maxLength": 128 },
+        "targetGroupName": { "type": "string", "maxLength": 120 },
+        "isActive": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "category", "description", "priceLabel", "imageBase64", "videoBase64", "videoUrl", "externalUrl", "whatsappNumber", "responsibleName", "targetType", "targetValue", "targetGroupName", "isActive", "createdBy", "createdAt", "updatedAt"]
+    },
+    "SponsorInquiry": {
+      "title": "SponsorInquiry",
+      "description": "Partner/Sponsor inquiry collected by Reception Agent or direct contact.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contactName": { "type": "string", "maxLength": 120 },
+        "company": { "type": "string", "maxLength": 120 },
+        "commune": { "type": "string", "maxLength": 100 },
+        "promotionGoal": { "type": "string", "maxLength": 400 },
+        "budget": { "type": "string", "maxLength": 100 },
+        "duration": { "type": "string", "maxLength": 100 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["new", "contacted", "converted", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "contactName", "company", "commune", "promotionGoal", "budget", "duration", "whatsapp", "summary", "status", "createdAt", "updatedAt"]
+    },
+    "Group": {
+      "title": "Group",
+      "description": "Minor-safe study/exchange/discussion group created strictly by Admin for Secondaire or Superieur (never Primaire, never mixed).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 400 },
+        "category": { "type": "string", "enum": ["etude", "echange", "discussion"] },
+        "space": { "type": "string", "enum": ["Secondaire", "Supérieur"] },
+        "status": { "type": "string", "enum": ["open", "closed"] },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "description", "category", "space", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "GroupMember": {
+      "title": "GroupMember",
+      "description": "Admin-initiated group invitation / membership record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 256, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "maxLength": 120 },
+        "userClassName": { "type": "string", "maxLength": 80 },
+        "space": { "type": "string", "enum": ["Secondaire", "Supérieur"] },
+        "inviteReason": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["invited", "accepted", "declined", "removed"] },
+        "mutedUntilIso": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "groupId", "userId", "userName", "userClassName", "space", "inviteReason", "status", "mutedUntilIso", "createdAt", "updatedAt"]
+    },
+    "GroupMessage": {
+      "title": "GroupMessage",
+      "description": "Moderated text-only message inside a secure group.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "senderRole": { "type": "string", "enum": ["admin", "student"] },
+        "text": { "type": "string", "maxLength": 1000 },
+        "hiddenByReports": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "groupId", "senderId", "senderName", "senderRole", "text", "hiddenByReports", "createdAt"]
+    },
+    "GroupReport": {
+      "title": "GroupReport",
+      "description": "Individual student report against a group message.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 256, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "messageId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "messageText": { "type": "string", "maxLength": 1000 },
+        "targetUserId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetUserName": { "type": "string", "maxLength": 120 },
+        "reporterId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "maxLength": 240 },
+        "abidjanDateKey": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "groupId", "messageId", "messageText", "targetUserId", "targetUserName", "reporterId", "reason", "abidjanDateKey", "createdAt"]
+    },
+    "GroupAlert": {
+      "title": "GroupAlert",
+      "description": "Moderation alert triggered when 3 distinct students report a member in a group.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 256, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupName": { "type": "string", "maxLength": 100 },
+        "targetUserId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetUserName": { "type": "string", "maxLength": 120 },
+        "reporterIds": { "type": "array" },
+        "sampleMessages": { "type": "array" },
+        "status": { "type": "string", "enum": ["watching", "pending", "resolved"] },
+        "actionTaken": { "type": "string", "enum": ["", "removed", "banned", "ignored"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "groupId", "groupName", "targetUserId", "targetUserName", "reporterIds", "sampleMessages", "status", "actionTaken", "updatedAt"]
+    },
+    "GroupBan": {
+      "title": "GroupBan",
+      "description": "Global group ban managed by Admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "maxLength": 120 },
+        "reason": { "type": "string", "maxLength": 300 },
+        "bannedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "reason", "bannedBy", "createdAt"]
+    },
+    "UserReportMeta": {
+      "title": "UserReportMeta",
+      "description": "Tracks daily group report count per student (max 10/day).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "maxLength": 20 },
+        "count": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "count", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and subscription status."
+    },
+    "/users_private/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private PII (email, phone) strictly accessible by owner or admin."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/Offer" },
+      "description": "Subscription plans for YAKO."
+    },
+    "/paymentNetworks/{networkId}": {
+      "schema": { "$ref": "#/entities/PaymentNetwork" },
+      "description": "Mobile money networks configured by Admin."
+    },
+    "/paymentRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/PaymentRequest" },
+      "description": "Student/sponsor payment proofs awaiting admin decision."
+    },
+    "/paymentReferences/{refKey}": {
+      "schema": { "$ref": "#/entities/PaymentReference" },
+      "description": "Unique reference lock to prevent duplicate payment references."
+    },
+    "/userPaymentMeta/{userId}": {
+      "schema": { "$ref": "#/entities/UserPaymentMeta" },
+      "description": "Pending request counter per user (enforces max 3 pending)."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Targeted public announcements from Admin."
+    },
+    "/privateThreads/{userId}": {
+      "schema": { "$ref": "#/entities/PrivateThread" },
+      "description": "Private support/admin thread per user."
+    },
+    "/privateThreads/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/PrivateMessage" },
+      "description": "Messages inside a user-admin private thread."
+    },
+    "/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Quiz results per user."
+    },
+    "/studyNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Saved study notes & reports per user."
+    },
+    "/appConfig/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Global Admin configuration for Free Trial and Economy Mode."
+    },
+    "/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "User chat conversation metadata."
+    },
+    "/conversations/{convId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ConversationMessage" },
+      "description": "Messages inside a user's conversation."
+    },
+    "/sharedQuizzes/{quizKey}": {
+      "schema": { "$ref": "#/entities/SharedQuiz" },
+      "description": "Reusable 5-question quizzes shared across students of the same class/subject/lesson."
+    },
+    "/deviceSessions/{userId}": {
+      "schema": { "$ref": "#/entities/DeviceSession" },
+      "description": "Enforces single active device per user account."
+    },
+    "/sponsorOffers/{offerId}": {
+      "schema": { "$ref": "#/entities/SponsorOffer" },
+      "description": "Sponsor & partner packages editable by Admin."
+    },
+    "/sponsorSubscriptions/{userId}": {
+      "schema": { "$ref": "#/entities/SponsorSubscription" },
+      "description": "Active sponsor or partner entitlements."
+    },
+    "/sponsorCampaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/SponsorCampaign" },
+      "description": "Sponsor publications, banners, and brand quizzes."
+    },
+    "/adminCatalog/{itemId}": {
+      "schema": { "$ref": "#/entities/AdminCatalogItem" },
+      "description": "Admin catalogue items, videos, partner promos, and private WhatsApp contacts."
+    },
+    "/sponsorInquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/SponsorInquiry" },
+      "description": "Boite Sponsors partnership leads and requests."
+    },
+    "/groups/{groupId}": {
+      "schema": { "$ref": "#/entities/Group" },
+      "description": "Secure study groups created strictly by Admin."
+    },
+    "/groups/{groupId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/GroupMessage" },
+      "description": "Text-only moderated messages in a secure group."
+    },
+    "/groupMembers/{memberKey}": {
+      "schema": { "$ref": "#/entities/GroupMember" },
+      "description": "Group invitations and memberships."
+    },
+    "/groupReports/{reportId}": {
+      "schema": { "$ref": "#/entities/GroupReport" },
+      "description": "Student safety reports against group messages."
+    },
+    "/groupAlerts/{alertId}": {
+      "schema": { "$ref": "#/entities/GroupAlert" },
+      "description": "Moderation alerts raised at 3 distinct student reports."
+    },
+    "/groupBans/{userId}": {
+      "schema": { "$ref": "#/entities/GroupBan" },
+      "description": "Global group ban list managed by Admin."
+    },
+    "/userReportMeta/{userId}": {
+      "schema": { "$ref": "#/entities/UserReportMeta" },
+      "description": "Daily report quota counter per student (max 10/day)."
+    }
+  }
+}

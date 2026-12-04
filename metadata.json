@@ -1,0 +1,6 @@
+{
+  "name": "YAKO",
+  "description": "YAKO, le grand frère IA des élèves de Côte d'Ivoire : devoirs, quiz, analyse de cours, audio et révisions.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
